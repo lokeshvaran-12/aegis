@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #090e1a;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* WCAG AA Keyboard Focus Visibility */
+  button:focus-visible,
+  select:focus-visible,
+  a:focus-visible,
+  [role="tab"]:focus-visible,
+  canvas:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Slim custom dark scrollbars for aerospace command panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b #090e1a;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Leaflet Command Centre Dark Theme Overrides */
+.leaflet-container {
+  background: #060a13 !important;
+  font-family: var(--font-sans) !important;
+  cursor: crosshair !important;
+}
+
+.leaflet-grab {
+  cursor: crosshair !important;
+}
+
+.leaflet-dragging .leaflet-grab {
+  cursor: grabbing !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(9, 14, 26, 0.88) !important;
+  backdrop-filter: blur(8px);
+  color: #94a3b8 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  border-top: 1px solid #1e293b;
+  border-left: 1px solid #1e293b;
+  padding: 2px 8px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+
+.leaflet-bar {
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-bar a {
+  background-color: rgba(17, 24, 39, 0.88) !important;
+  backdrop-filter: blur(8px);
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid #1e293b !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  font-size: 14px !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1e293b !important;
+  color: #22d3ee !important;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
+}
+
+.aegis-popup .leaflet-popup-content-wrapper {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(10px);
+  color: #e2e8f0 !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7) !important;
+  padding: 0 !important;
+}
+
+.aegis-popup .leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 240px;
+}
+
+.aegis-popup .leaflet-popup-tip {
+  background: rgba(17, 24, 39, 0.95) !important;
+  border-right: 1px solid #1e293b;
+  border-bottom: 1px solid #1e293b;
+}
+
+.aegis-popup .leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  top: 8px !important;
+  right: 8px !important;
+  font-size: 16px !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.aegis-popup .leaflet-popup-close-button:hover {
+  color: #f8fafc !important;
+}
+
+.aegis-tooltip {
+  background: rgba(17, 24, 39, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid #1e293b !important;
+  color: #e2e8f0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+.aegis-tooltip::before {
+  border-top-color: #1e293b !important;
+}
+
+/* Multisource Satellite Spectral Filters applied to Leaflet Tile Pane */
+.satellite-optical .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.08) saturate(0.95);
+  transition: filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.satellite-sar .leaflet-tile-pane {
+  filter: grayscale(100%) contrast(1.65) brightness(0.62) sepia(12%) hue-rotate(175deg);
+  transition: filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.satellite-hyperspectral .leaflet-tile-pane {
+  filter: saturate(2.15) hue-rotate(255deg) contrast(1.22) brightness(0.76);
+  transition: filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pre-disaster calmer baseline tone */
+.temporal-pre .leaflet-tile-pane {
+  filter: brightness(0.88) contrast(1.02) saturate(0.75);
+}
+
+.custom-div-icon {
+  background: transparent;
+  border: none;
+}

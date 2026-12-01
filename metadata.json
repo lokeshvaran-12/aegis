@@ -1,0 +1,6 @@
+{
+  "name": "Aegis-ISRO: Agentic AI Disaster Assessment & Emergency Response System",
+  "description": "ISRO Disaster Management Support Programme (DMSP) aligned command centre combining multisource satellite imagery, edge UAV inference, interactive GIS mapping, and agentic emergency response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
